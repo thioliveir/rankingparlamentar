@@ -12,6 +12,7 @@ import {
   Activity,
   CheckCircle2,
   XCircle,
+  ChevronsLeftRight,
 } from "lucide-react";
 import {
   PARLIAMENTARY_RANKING,
@@ -197,6 +198,28 @@ export function DeputyProfile({ sphere }: ProfileProps) {
               </span>
             </div>
 
+            {/* Mobile Horizontal Scroll Indicator */}
+            <div className="px-6 py-3.5 bg-linear-to-r from-indigo-950/20 via-slate-900/30 to-indigo-950/20 border-b border-slate-800/30 flex items-center justify-center gap-3 md:hidden">
+              <div className="relative w-12 h-6 rounded-full bg-slate-950 border border-slate-800/80 flex items-center px-1">
+                <motion.div
+                  animate={{ 
+                    x: [0, 24, 0],
+                  }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2,
+                    ease: "easeInOut",
+                  }}
+                  className="w-4 h-4 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 shadow-[0_0_8px_rgba(99,102,241,0.5)] flex items-center justify-center"
+                >
+                  <ChevronsLeftRight className="w-2.5 h-2.5 text-white" />
+                </motion.div>
+              </div>
+              <p className="text-[10px] font-black text-indigo-300 uppercase tracking-widest">
+                Arraste para ver a tabela completa
+              </p>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -234,7 +257,7 @@ export function DeputyProfile({ sphere }: ProfileProps) {
                       <td className="px-6 py-6 text-center">
                         <span
                           className={cn(
-                            "px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border",
+                            "px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border whitespace-nowrap",
                             vote.deputyVote === "Favor"
                               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                               : "bg-rose-500/10 text-rose-400 border-rose-500/20",
@@ -246,7 +269,7 @@ export function DeputyProfile({ sphere }: ProfileProps) {
                       <td className="px-6 py-6 text-center">
                         <span
                           className={cn(
-                            "px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border",
+                            "px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border whitespace-nowrap",
                             vote.ammOrientation === "Favor"
                               ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
                               : "bg-rose-500/10 text-rose-400 border-rose-500/20",
@@ -259,18 +282,18 @@ export function DeputyProfile({ sphere }: ProfileProps) {
                       </td>
                       <td className="px-10 py-6 text-right">
                         {vote.deputyVote === vote.ammOrientation ? (
-                          <div className="flex items-center justify-end gap-2 text-emerald-400">
+                          <div className="flex items-center justify-end gap-2 text-emerald-400 whitespace-nowrap">
                             <span className="text-xs font-black uppercase italic">
                               FIEL
                             </span>
-                            <CheckCircle2 className="w-5 h-5" />
+                            <CheckCircle2 className="w-5 h-5 shrink-0" />
                           </div>
                         ) : (
-                          <div className="flex items-center justify-end gap-2 text-rose-400">
+                          <div className="flex items-center justify-end gap-2 text-rose-400 whitespace-nowrap">
                             <span className="text-xs font-black uppercase italic">
                               DIVERGENTE
                             </span>
-                            <XCircle className="w-5 h-5" />
+                            <XCircle className="w-5 h-5 shrink-0" />
                           </div>
                         )}
                       </td>

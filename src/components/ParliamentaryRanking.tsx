@@ -98,65 +98,67 @@ export function ParliamentaryRanking({ sphere }: RankingProps) {
             transition={{ delay: index * 0.05 }}
             className="glass-card p-6 border-slate-800/50 hover:border-indigo-500/30 group transition-all"
           >
-            <div className="flex items-center gap-6">
-              {/* Profile and Rank Badge */}
-              <div className="relative">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-slate-800 group-hover:border-indigo-500/50 transition-all">
-                  <img
-                    src={dep.image}
-                    alt={dep.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div
-                  className={cn(
-                    "absolute -top-3 -left-3 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shadow-2xl border border-white/10",
-                    dep.position <= 3
-                      ? "bg-amber-500 text-white"
-                      : "bg-slate-800 text-slate-400",
-                  )}
-                >
-                  #{dep.position}
-                </div>
-              </div>
-
-              {/* Identity and Termômetro */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className="text-xl font-black text-white truncate uppercase tracking-tighter italic">
-                    {dep.name}
-                  </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4 flex-1 min-w-0">
+                {/* Profile and Rank Badge */}
+                <div className="relative shrink-0">
+                  <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-slate-800 group-hover:border-indigo-500/50 transition-all">
+                    <img
+                      src={dep.image}
+                      alt={dep.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div
                     className={cn(
-                      "flex items-center gap-2 px-3 py-1 rounded-full border text-[9px] font-black uppercase tracking-widest",
-                      dep.impact === "Ally"
-                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                        : "bg-rose-500/10 text-rose-400 border-rose-500/20",
+                      "absolute -top-3 -left-3 w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shadow-2xl border border-white/10",
+                      dep.position <= 3
+                        ? "bg-amber-500 text-white"
+                        : "bg-slate-800 text-slate-400",
                     )}
                   >
-                    {dep.impact === "Ally" ? (
-                      <Medal className="w-3 h-3" />
-                    ) : (
-                      <AlertTriangle className="w-3 h-3" />
-                    )}
-                    {dep.impact === "Ally"
-                      ? "Aliado Municipalista"
-                      : "Alvo de Alerta"}
+                    #{dep.position}
                   </div>
                 </div>
-                <div className="flex items-center gap-3 text-slate-500 text-[10px] font-black uppercase tracking-widest">
-                  <span>{dep.party}</span>
-                  <div className="w-1 h-1 bg-slate-800 rounded-full" />
-                  <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3" />
-                    {dep.region}
-                  </span>
+
+                {/* Identity and Termômetro */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
+                    <h3 className="text-xl font-black text-white truncate uppercase tracking-tighter italic">
+                      {dep.name}
+                    </h3>
+                    <div
+                      className={cn(
+                        "flex items-center gap-2 px-3 py-1 rounded-full border text-[9px] font-black uppercase tracking-widest w-fit",
+                        dep.impact === "Ally"
+                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                          : "bg-rose-500/10 text-rose-400 border-rose-500/20",
+                      )}
+                    >
+                      {dep.impact === "Ally" ? (
+                        <Medal className="w-3 h-3" />
+                      ) : (
+                        <AlertTriangle className="w-3 h-3" />
+                      )}
+                      {dep.impact === "Ally"
+                        ? "Aliado Municipalista"
+                        : "Alvo de Alerta"}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-500 text-[10px] font-black uppercase tracking-widest">
+                    <span>{dep.party}</span>
+                    <div className="w-1 h-1 bg-slate-800 rounded-full" />
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-3 h-3" />
+                      {dep.region}
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Global Score */}
-              <div className="text-right">
-                <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">
+              <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t border-slate-800/30 sm:border-0 pt-3 sm:pt-0 mt-2 sm:mt-0 text-right">
+                <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest sm:mb-1">
                   Pontuação
                 </p>
                 <div className="flex items-center justify-end gap-2">

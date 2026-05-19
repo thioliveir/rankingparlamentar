@@ -33,10 +33,17 @@ export function Navbar({ activeSection, onNavigate, sphere, onSphereChange }: Na
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-4 group cursor-pointer" onClick={() => onNavigate('ranking')}>
+            {/* Desktop Logo */}
             <img 
               src="/logo_amm_branca.svg" 
               alt="AMM" 
-              className="h-10 w-auto group-hover:scale-110 transition-transform duration-300"
+              className="hidden sm:block h-10 w-auto group-hover:scale-110 transition-transform duration-300"
+            />
+            {/* Mobile Logo */}
+            <img 
+              src="/logo_amm_mobile.webp" 
+              alt="AMM" 
+              className="block sm:hidden h-10 w-auto group-hover:scale-110 transition-transform duration-300"
             />
             <div className="border-l border-slate-800/50 pl-3 py-0.5 shrink-0">
               <h1 className="text-white font-black tracking-tighter text-xs sm:text-sm leading-none uppercase">
@@ -98,7 +105,7 @@ export function Navbar({ activeSection, onNavigate, sphere, onSphereChange }: Na
             </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-slate-400 hover:text-white transition-colors"
@@ -116,7 +123,7 @@ export function Navbar({ activeSection, onNavigate, sphere, onSphereChange }: Na
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/50 absolute top-20 left-0 w-full shadow-2xl"
+            className="lg:hidden bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/50 absolute top-20 left-0 w-full shadow-2xl"
           >
             <div className="px-4 pt-4 pb-8 space-y-2">
               {/* Mobile Esfera Switcher */}

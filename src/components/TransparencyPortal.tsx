@@ -15,7 +15,7 @@ export function TransparencyPortal({ sphere }: TransparencyProps) {
   return (
     <div className="space-y-10">
       {/* Header */}
-      <div className="relative overflow-hidden glass-card p-8 sm:p-14 border-slate-800/50">
+      <div className="relative overflow-hidden glass-card p-6 sm:p-14 border-slate-800/50">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] -mr-48 -mt-48" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[100px] -ml-24 -mb-24" />
 
@@ -23,7 +23,7 @@ export function TransparencyPortal({ sphere }: TransparencyProps) {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-2.5 rounded-2xl bg-slate-900/50 border border-slate-800/50 mb-8"
+            className="inline-flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl bg-slate-900/50 border border-slate-800/50 mb-6 sm:mb-8"
           >
             <div className="flex items-center gap-2.5">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -41,28 +41,28 @@ export function TransparencyPortal({ sphere }: TransparencyProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-5xl sm:text-6xl font-black text-white mb-8 leading-[1.1] tracking-tighter"
+            className="text-3xl sm:text-5xl md:text-6xl font-black text-white mb-6 sm:mb-8 leading-[1.15] sm:leading-[1.1] tracking-tighter"
           >
-            Acompanhamento de <br />
+            Acompanhamento de <br className="hidden sm:inline" />
             <span className="text-gradient">Projetos de Lei</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-slate-400 text-lg leading-relaxed mb-10 max-w-2xl"
+            className="text-slate-400 text-sm sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-2xl"
           >
             Acompanhe o histórico e o trâmite legislativo dos Projetos de Lei de interesse municipalista.
             Garantimos visibilidade total sobre as pautas que impactam diretamente os municípios mineiros.
           </motion.p>
 
-          <div className="flex flex-wrap gap-4">
-            <button className="px-8 py-4 bg-indigo-600 text-white font-bold rounded-2xl flex items-center gap-3 hover:bg-indigo-500 transition-all shadow-2xl shadow-indigo-600/30 active:scale-95 group">
-              <Download className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <button className="w-full sm:w-auto justify-center px-6 py-3.5 sm:px-8 sm:py-4 bg-indigo-600 text-white text-sm sm:text-base font-bold rounded-2xl flex items-center gap-3 hover:bg-indigo-500 transition-all shadow-2xl shadow-indigo-600/30 active:scale-95 group">
+              <Download className="w-4 h-4 sm:w-5 sm:h-5 group-hover:-translate-y-0.5 transition-transform" />
               Exportar Relatório Mensal
             </button>
-            <button className="px-8 py-4 bg-slate-900 text-slate-200 border border-slate-800 font-bold rounded-2xl flex items-center gap-3 hover:bg-slate-800 transition-all active:scale-95">
-              <Search className="w-5 h-5 text-slate-500" />
+            <button className="w-full sm:w-auto justify-center px-6 py-3.5 sm:px-8 sm:py-4 bg-slate-900 text-slate-200 border border-slate-800 text-sm sm:text-base font-bold rounded-2xl flex items-center gap-3 hover:bg-slate-800 transition-all active:scale-95">
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-500" />
               Busca Avançada
             </button>
           </div>

@@ -9,14 +9,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           <div className="md:col-span-5 space-y-8">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 md:gap-4">
               <img
                 src="/logo_amm_branca.svg"
                 alt="AMM Logo"
-                className="h-12 w-auto"
+                className="h-9 md:h-12 w-auto shrink-0"
               />
-              <div className="border-l border-slate-800/50 pl-4 py-1">
-                <h2 className="text-xl font-black tracking-tighter text-white uppercase leading-tight">
+              <div className="border-l border-slate-800/50 pl-3 md:pl-4 py-1">
+                <h2 className="text-base sm:text-lg md:text-xl font-black tracking-tighter text-white uppercase leading-tight">
                   Ranking Parlamentar
                   <br />
                   <span className="text-indigo-400">Municipalista Mineiro</span>
@@ -94,12 +94,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800/50 pt-12 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-600">
+        <div className="border-t border-slate-800/50 pt-12 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] font-black uppercase tracking-[0.2em] text-slate-600 text-center md:text-left">
           <p>
             © 2026 Associação Mineira de Municípios. Todos os direitos
             reservados.
           </p>
-          <div className="flex gap-10">
+          <div className="flex flex-wrap justify-center gap-6 md:gap-10">
             <span className="hover:text-slate-400 cursor-pointer transition-colors">
               Privacidade
             </span>
